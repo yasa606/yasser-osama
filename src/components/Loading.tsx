@@ -1,4 +1,4 @@
-import React from 'react';
+// React import is unused, so remove it
 import './Loading.css';
 
 const Loading = () => {

@@ -131,7 +131,7 @@ const LanguagesAndInterests = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .languages-interests-section {
           background: linear-gradient(135deg, rgba(5, 5, 5, 0.98) 0%, rgba(20, 20, 20, 0.95) 100%);
           position: relative;
