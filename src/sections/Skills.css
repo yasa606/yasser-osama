@@ -1,0 +1,228 @@
+.skills-section {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.98) 0%, rgba(20, 20, 20, 0.95) 100%);
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 2rem;
+}
+
+.skills-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse 100% 50% at 50% 80%, rgba(255, 215, 0, 0.06) 0%, transparent 70%);
+}
+
+.skills-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.skills-header {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+
+.skills-header h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+.skills-header p {
+  font-size: 1.2rem;
+  color: #B0B0B0;
+  margin-bottom: 2rem;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.toggle-btn {
+  padding: 1rem 2rem;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+  color: #B0B0B0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 215, 0, 0.2);
+  color: #FFFFFF;
+}
+
+.toggle-btn.active {
+  background: linear-gradient(135deg, #FFD700 0%, #FDB931 100%);
+  color: #000000;
+  border-color: #FFD700;
+}
+
+.skills-3d {
+  height: 600px;
+  position: relative;
+  background: rgba(10, 10, 10, 0.5);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.interaction-hint {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #B0B0B0;
+  font-size: 0.9rem;
+}
+
+.skills-bars {
+  display: grid;
+  gap: 4rem;
+}
+
+.skill-category h3 {
+  color: #FFD700;
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+  text-align: center;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.skill-bar-container {
+  background: rgba(10, 10, 10, 0.6);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.skill-bar-container:hover {
+  border-color: rgba(255, 215, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.skill-name {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.skill-level {
+  color: #FFD700;
+  font-weight: 600;
+}
+
+.skill-bar-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  position: relative;
+  transition: width 1.5s ease-out;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.skill-bar-fill.frontend {
+  background: linear-gradient(90deg, #61dafb 0%, #21d4fd 100%);
+}
+
+.skill-bar-fill.backend {
+  background: linear-gradient(90deg, #339933 0%, #4fc08d 100%);
+}
+
+.skill-bar-fill.blockchain {
+  background: linear-gradient(135deg, #FFD700 0%, #FDB931 100%);
+}
+
+.skill-bar-fill.other {
+  background: linear-gradient(90deg, #ff6b6b 0%, #ff8e8e 100%);
+}
+
+@keyframes shimmer {
+  0% { box-shadow: 0 0 5px rgba(255, 255, 255, 0.1); }
+  50% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); }
+  100% { box-shadow: 0 0 5px rgba(255, 255, 255, 0.1); }
+}
+
+@media (max-width: 968px) {
+  .skills-section {
+    padding: 4rem 1rem;
+  }
+  
+  .skills-3d {
+    height: 500px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .view-toggle {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .toggle-btn {
+    width: 200px;
+  }
+
+  .skills-3d {
+    height: 400px;
+  }
+  
+  .skills-header {
+    margin-bottom: 3rem;
+  }
+}
+
+.skill-label {
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skill-name {
+  font-weight: 600;
+  color: #FFD700;
+}
+
+.skill-level {
+  color: #B0B0B0;
+}

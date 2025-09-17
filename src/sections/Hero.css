@@ -1,0 +1,152 @@
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #FFD700 0%, #FDB931 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: #B0B0B0;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.hero-3d {
+  height: 300px;
+  margin: 2rem 0;
+  animation: fadeInScale 1.5s ease-out 0.6s both;
+}
+
+.hero-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 16px;
+}
+
+.hero-tagline {
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  color: #B0B0B0;
+  margin-bottom: 2rem;
+  font-weight: 400;
+  line-height: 1.4;
+  animation: fadeInUp 1s ease-out 0.9s both;
+}
+
+.contact-icons {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.contact-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(255, 215, 0, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  color: inherit;
+  animation: fadeInUp 1s ease-out calc(1.2s + var(--delay, 0s)) both;
+}
+
+.contact-icon:hover {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: #FFD700;
+  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.contact-icon .icon {
+  font-size: 1.5rem;
+}
+
+.contact-icon .text {
+  font-size: 0.9rem;
+  color: #B0B0B0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 1rem;
+  }
+  
+  .hero-3d {
+    height: 250px;
+    margin: 1.5rem 0;
+  }
+  
+  .contact-icons {
+    gap: 1rem;
+  }
+  
+  .contact-icon {
+    padding: 0.75rem;
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-icons {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .contact-icon {
+    width: 200px;
+  }
+}

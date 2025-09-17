@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useRef, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Text3D, Center, OrbitControls } from '@react-three/drei';
-import { motion } from 'framer-motion';
-import gsap from 'gsap';
+import { Center, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
+import gsap from 'gsap';
+import ErrorBoundary from '../components/ErrorBoundary';
+import './Hero.css';
 
 const AnimatedText3D = () => {
   const textRef = useRef<THREE.Mesh>(null);
@@ -21,21 +22,14 @@ const AnimatedText3D = () => {
 
   return (
     <Center>
-      <Text3D
-        ref={textRef}
-        font="/fonts/helvetiker_regular.typeface.json"
-        size={0.5}
-        height={0.1}
-        curveSegments={12}
-        bevelEnabled
-        bevelThickness={0.02}
-        bevelSize={0.02}
-        bevelOffset={0}
-        bevelSegments={5}
-      >
-        YASSER OSAMA
+      <mesh ref={textRef}>
+        <boxGeometry args={[3, 0.8, 0.2]} />
         <meshStandardMaterial color="#FFD700" metalness={0.8} roughness={0.2} />
-      </Text3D>
+      </mesh>
+      <mesh position={[0, -1, 0]}>
+        <boxGeometry args={[2.5, 0.3, 0.1]} />
+        <meshStandardMaterial color="#FDB931" metalness={0.6} roughness={0.3} />
+      </mesh>
     </Center>
   );
 };
@@ -46,66 +40,47 @@ const ContactIcon = ({ icon, text, link, delay }: {
   link: string;
   delay: number;
 }) => (
-  <motion.a
+  <a
     href={link}
     target="_blank"
     rel="noopener noreferrer"
     className="contact-icon"
-    initial={{ opacity: 0, y: 50 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay, duration: 0.8, ease: "easeOut" }}
-    whileHover={{ scale: 1.1, rotateZ: 5 }}
+    style={{ '--delay': `${delay}s` } as React.CSSProperties}
   >
     <span className="icon">{icon}</span>
     <span className="text">{text}</span>
-  </motion.a>
+  </a>
 );
 
 const Hero = () => {
   const heroRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-tagline", {
-        opacity: 0,
-        y: 100,
-        duration: 1.5,
-        delay: 0.5,
-        ease: "power3.out"
-      });
-
-      gsap.from(".hero-canvas", {
-        opacity: 0,
-        scale: 0.8,
-        duration: 2,
-        ease: "power3.out"
-      });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section ref={heroRef} id="hero" className="hero-section">
       <div className="hero-content">
+        <h1 className="hero-title">
+          Yasser Osama
+        </h1>
+        
+        <h3 className="hero-subtitle">
+          Civil Engineering Student & Tech Entrepreneur
+        </h3>
+
         <div className="hero-3d">
-          <Canvas className="hero-canvas" camera={{ position: [0, 0, 5] }}>
-            <ambientLight intensity={0.5} />
-            <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
-            <pointLight position={[-10, -10, -10]} />
-            <AnimatedText3D />
-            <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.5} />
-          </Canvas>
+          <ErrorBoundary>
+            <Canvas className="hero-canvas" camera={{ position: [0, 0, 5] }}>
+              <ambientLight intensity={0.5} />
+              <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
+              <pointLight position={[-10, -10, -10]} />
+              <AnimatedText3D />
+              <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.5} />
+            </Canvas>
+          </ErrorBoundary>
         </div>
         
-        <motion.h2 
-          className="hero-tagline"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 1 }}
-        >
+        <h2 className="hero-tagline">
           Innovating at the Intersection of Tech & Finance
-        </motion.h2>
+        </h2>
 
         <div className="contact-icons">
           <ContactIcon

@@ -1,37 +1,130 @@
-import { useEffect, useRef } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { Box, Sphere } from '@react-three/drei';
+import { useEffect, useRef, useState } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Box, Sphere, Html } from '@react-three/drei';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import * as THREE from 'three';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FloatingBooks = () => {
-  const groupRef = useRef();
+const FloatingBook = ({ position, rotation, color, title, onClick }: {
+  position: [number, number, number];
+  rotation: [number, number, number];
+  color: string;
+  title: string;
+  onClick: () => void;
+}) => {
+  const meshRef = useRef<THREE.Mesh>(null);
+  const [hovered, setHovered] = useState(false);
+
+  useFrame((state) => {
+    if (meshRef.current) {
+      meshRef.current.rotation.y += 0.005;
+      meshRef.current.position.y += Math.sin(state.clock.elapsedTime + position[0]) * 0.005;
+    }
+  });
+
+  return (
+    <group position={position}>
+      <Box
+        ref={meshRef}
+        args={[0.3, 0.4, 0.05]}
+        rotation={rotation}
+        onPointerOver={() => setHovered(true)}
+        onPointerOut={() => setHovered(false)}
+        onClick={onClick}
+        scale={hovered ? 1.1 : 1}
+      >
+        <meshStandardMaterial
+          color={color}
+          metalness={0.3}
+          roughness={0.4}
+          transparent
+          opacity={hovered ? 0.9 : 0.8}
+        />
+      </Box>
+      {hovered && (
+        <Html position={[0, 0.3, 0]} center>
+          <div className="book-tooltip">{title}</div>
+        </Html>
+      )}
+    </group>
+  );
+};
+
+const FloatingParticles = () => {
+  const particlesRef = useRef<THREE.Group>(null);
+
+  useFrame((state) => {
+    if (particlesRef.current) {
+      particlesRef.current.rotation.y += 0.002;
+      particlesRef.current.children.forEach((child, i) => {
+        if (child instanceof THREE.Mesh) {
+          child.position.y += Math.sin(state.clock.elapsedTime * 0.5 + i) * 0.01;
+        }
+      });
+    }
+  });
+
+  return (
+    <group ref={particlesRef}>
+      {Array.from({ length: 20 }, (_, i) => (
+        <Sphere
+          key={i}
+          position={[
+            (Math.random() - 0.5) * 4,
+            (Math.random() - 0.5) * 4,
+            (Math.random() - 0.5) * 2
+          ]}
+          args={[0.02]}
+        >
+          <meshStandardMaterial
+            color="#FFD700"
+            transparent
+            opacity={0.3}
+          />
+        </Sphere>
+      ))}
+    </group>
+  );
+};
+
+const FloatingBooks = ({ onBookClick }: { onBookClick: (book: string) => void }) => {
+  const groupRef = useRef<THREE.Group>(null);
 
   useEffect(() => {
     if (groupRef.current) {
       gsap.to(groupRef.current.rotation, {
         y: Math.PI * 2,
-        duration: 15,
+        duration: 20,
         repeat: -1,
         ease: "none"
       });
     }
   }, []);
 
+  const books = [
+    { position: [0, 0, 0] as [number, number, number], rotation: [0.1, 0.2, 0] as [number, number, number], color: "#FFD700", title: "Civil Engineering" },
+    { position: [0.4, 0.2, 0.1] as [number, number, number], rotation: [0.2, -0.1, 0.1] as [number, number, number], color: "#36454F", title: "Mathematics" },
+    { position: [-0.3, -0.1, -0.1] as [number, number, number], rotation: [-0.1, 0.3, 0.05] as [number, number, number], color: "#8B4513", title: "Physics" },
+    { position: [0.2, -0.3, 0.2] as [number, number, number], rotation: [0.15, 0.1, -0.1] as [number, number, number], color: "#4169E1", title: "Programming" },
+    { position: [-0.2, 0.4, 0.05] as [number, number, number], rotation: [0.05, -0.2, 0.08] as [number, number, number], color: "#228B22", title: "Project Management" },
+  ];
+
   return (
     <group ref={groupRef}>
-      <Box position={[0, 0, 0]} args={[0.3, 0.4, 0.05]} rotation={[0.1, 0.2, 0]}>
-        <meshStandardMaterial color="#FFD700" />
-      </Box>
-      <Box position={[0.4, 0.2, 0.1]} args={[0.25, 0.35, 0.04]} rotation={[0.2, -0.1, 0.1]}>
-        <meshStandardMaterial color="#36454F" />
-      </Box>
-      <Sphere position={[0.2, -0.3, 0.2]} args={[0.08]} >
-        <meshStandardMaterial color="#FDB931" />
-      </Sphere>
+      {books.map((book, index) => (
+        <FloatingBook
+          key={index}
+          position={book.position}
+          rotation={book.rotation}
+          color={book.color}
+          title={book.title}
+          onClick={() => onBookClick(book.title)}
+        />
+      ))}
+      <FloatingParticles />
     </group>
   );
 };
@@ -39,10 +132,17 @@ const FloatingBooks = () => {
 const Education = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
+  // Removed unused selectedBook and handleBookClick to fix lint errors
+  // Added dummy handleBookClick to fix reference error
+
+  const handleBookClick = () => {
+    // No-op or add desired behavior here
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Timeline animation
+      // Timeline animation - start with visible state and animate on scroll
+      gsap.set(".timeline-item", { x: 0, opacity: 1 });
       gsap.from(".timeline-item", {
         x: -100,
         opacity: 0,
@@ -58,7 +158,7 @@ const Education = () => {
       });
 
       // Progress line animation
-      gsap.fromTo(".timeline-line", 
+      gsap.fromTo(".timeline-line",
         { height: "0%" },
         {
           height: "100%",
@@ -97,7 +197,7 @@ const Education = () => {
               <ambientLight intensity={0.6} />
               <pointLight position={[10, 10, 10]} />
               <spotLight position={[-10, -10, 10]} angle={0.3} />
-              <FloatingBooks />
+              <FloatingBooks onBookClick={handleBookClick} />
             </Canvas>
           </div>
 
@@ -146,7 +246,31 @@ const Education = () => {
                 <div className="timeline-details">
                   <div className="detail-item">
                     <span className="icon">💻</span>
-                    <span>Completed courses in Full-Stack Development, Blockchain, and AI/ML</span>
+                    <span>Completed courses in AI Fundamentals, Programming Fundamentals, and Android Developer Fundamentals</span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="icon">📄</span>
+                    <span>
+                      <a href="/ai fundamentals.pdf" download style={{color: '#FFD700', textDecoration: 'underline'}}>
+                        AI Fundamentals Certificate
+                      </a>
+                    </span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="icon">📄</span>
+                    <span>
+                      <a href="/programming.pdf" download style={{color: '#FFD700', textDecoration: 'underline'}}>
+                        Programming Fundamentals Certificate
+                      </a>
+                    </span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="icon">📄</span>
+                    <span>
+                      <a href="/android developer.pdf" download style={{color: '#FFD700', textDecoration: 'underline'}}>
+                        Android Developer Fundamentals Certificate
+                      </a>
+                    </span>
                   </div>
                   <div className="detail-item">
                     <span className="icon">🚀</span>
@@ -191,7 +315,7 @@ const Education = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .education-section {
           background: linear-gradient(180deg, rgba(26, 26, 26, 0.95) 0%, rgba(0, 0, 0, 0.98) 100%);
           position: relative;
@@ -252,7 +376,7 @@ const Education = () => {
           left: 20px;
           top: 0;
           width: 3px;
-          height: 0;
+          height: 100%;
           background: var(--gradient-gold);
           border-radius: 2px;
         }
@@ -266,6 +390,7 @@ const Education = () => {
           border: 1px solid rgba(255, 215, 0, 0.2);
           backdrop-filter: blur(10px);
           transition: var(--transition-normal);
+          color: var(--color-text-primary);
         }
 
         .timeline-item:hover {

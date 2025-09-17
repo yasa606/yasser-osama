@@ -54,7 +54,6 @@ const LanguagesAndInterests = () => {
         </motion.div>
 
         <div className="content-grid">
-          {/* Languages Section */}
           <motion.div
             className="languages-section"
             initial={{ opacity: 0, x: -50 }}
@@ -83,14 +82,13 @@ const LanguagesAndInterests = () => {
                     <div 
                       className="proficiency-fill"
                       style={{ width: `${lang.level}%` }}
-                    ></div>
+                    />
                   </div>
                 </motion.div>
               ))}
             </div>
           </motion.div>
 
-          {/* Interests Section */}
           <motion.div
             className="interests-section"
             initial={{ opacity: 0, x: 50 }}
@@ -124,4 +122,199 @@ const LanguagesAndInterests = () => {
                       >
                         {item}
                       </motion.span>
-                    ))}\n                  </div>\n                </motion.div>\n              ))}\n            </div>\n          </motion.div>\n        </div>\n      </div>\n\n      <style jsx>{`\n        .languages-interests-section {\n          background: linear-gradient(135deg, rgba(5, 5, 5, 0.98) 0%, rgba(20, 20, 20, 0.95) 100%);\n          position: relative;\n          overflow: hidden;\n        }\n\n        .languages-interests-container {\n          max-width: 1200px;\n          margin: 0 auto;\n          position: relative;\n          z-index: 2;\n        }\n\n        .section-header {\n          text-align: center;\n          margin-bottom: var(--space-3xl);\n        }\n\n        .section-header h2 {\n          margin-bottom: var(--space-sm);\n        }\n\n        .section-header p {\n          font-size: 1.2rem;\n          color: var(--color-text-secondary);\n        }\n\n        .content-grid {\n          display: grid;\n          grid-template-columns: 1fr 2fr;\n          gap: var(--space-3xl);\n          align-items: start;\n        }\n\n        .languages-section h3,\n        .interests-section h3 {\n          color: var(--color-primary);\n          font-size: 1.5rem;\n          margin-bottom: var(--space-lg);\n          text-align: center;\n        }\n\n        .languages-grid {\n          display: flex;\n          flex-direction: column;\n          gap: var(--space-lg);\n        }\n\n        .language-card {\n          background: linear-gradient(145deg, rgba(15, 15, 15, 0.8) 0%, rgba(25, 25, 25, 0.6) 100%);\n          padding: var(--space-lg);\n          border-radius: var(--radius-lg);\n          border: 1px solid rgba(255, 215, 0, 0.2);\n          backdrop-filter: blur(10px);\n          transition: var(--transition-normal);\n        }\n\n        .language-card:hover {\n          border-color: var(--color-primary);\n          box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);\n        }\n\n        .language-header {\n          display: flex;\n          justify-content: space-between;\n          align-items: center;\n          margin-bottom: var(--space-sm);\n        }\n\n        .language-header h4 {\n          color: var(--color-text-primary);\n          font-size: 1.3rem;\n        }\n\n        .proficiency-badge {\n          background: var(--gradient-gold);\n          color: var(--color-background);\n          padding: var(--space-xs) var(--space-sm);\n          border-radius: var(--radius-sm);\n          font-size: 0.8rem;\n          font-weight: 600;\n          text-transform: uppercase;\n        }\n\n        .language-description {\n          color: var(--color-text-secondary);\n          margin-bottom: var(--space-md);\n        }\n\n        .proficiency-bar {\n          height: 8px;\n          background: rgba(255, 255, 255, 0.1);\n          border-radius: 4px;\n          overflow: hidden;\n        }\n\n        .proficiency-fill {\n          height: 100%;\n          background: var(--gradient-gold);\n          border-radius: 4px;\n          transition: width 1s ease-out;\n        }\n\n        .interests-grid {\n          display: grid;\n          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));\n          gap: var(--space-lg);\n        }\n\n        .interest-card {\n          background: linear-gradient(145deg, rgba(10, 10, 10, 0.8) 0%, rgba(20, 20, 20, 0.6) 100%);\n          padding: var(--space-lg);\n          border-radius: var(--radius-lg);\n          border: 1px solid rgba(255, 215, 0, 0.15);\n          backdrop-filter: blur(10px);\n          text-align: center;\n          transition: var(--transition-normal);\n        }\n\n        .interest-card:hover {\n          border-color: var(--color-primary);\n          box-shadow: 0 15px 30px rgba(255, 215, 0, 0.2);\n        }\n\n        .interest-icon {\n          font-size: 2.5rem;\n          margin-bottom: var(--space-md);\n        }\n\n        .interest-card h4 {\n          color: var(--color-text-primary);\n          font-size: 1.2rem;\n          margin-bottom: var(--space-md);\n        }\n\n        .interest-items {\n          display: flex;\n          flex-wrap: wrap;\n          gap: var(--space-xs);\n          justify-content: center;\n        }\n\n        .interest-item {\n          background: rgba(255, 215, 0, 0.1);\n          color: var(--color-text-secondary);\n          padding: var(--space-xs) var(--space-sm);\n          border-radius: var(--radius-sm);\n          font-size: 0.85rem;\n          border: 1px solid rgba(255, 215, 0, 0.2);\n          transition: var(--transition-fast);\n        }\n\n        .interest-item:hover {\n          background: rgba(255, 215, 0, 0.2);\n          color: var(--color-primary);\n          border-color: var(--color-primary);\n        }\n\n        @media (max-width: 968px) {\n          .content-grid {\n            grid-template-columns: 1fr;\n            gap: var(--space-xl);\n          }\n        }\n\n        @media (max-width: 768px) {\n          .interests-grid {\n            grid-template-columns: 1fr;\n          }\n\n          .language-card,\n          .interest-card {\n            padding: var(--space-md);\n          }\n        }\n      `}</style>\n    </section>\n  );\n};\n\nexport default LanguagesAndInterests;
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        .languages-interests-section {
+          background: linear-gradient(135deg, rgba(5, 5, 5, 0.98) 0%, rgba(20, 20, 20, 0.95) 100%);
+          position: relative;
+          overflow: hidden;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          padding: var(--space-3xl) var(--space-md);
+        }
+
+        .languages-interests-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          position: relative;
+          z-index: 2;
+          width: 100%;
+        }
+
+        .section-header {
+          text-align: center;
+          margin-bottom: var(--space-3xl);
+        }
+
+        .section-header h2 {
+          margin-bottom: var(--space-sm);
+        }
+
+        .section-header p {
+          font-size: 1.2rem;
+          color: var(--color-text-secondary);
+        }
+
+        .content-grid {
+          display: grid;
+          grid-template-columns: 1fr 2fr;
+          gap: var(--space-3xl);
+          align-items: start;
+        }
+
+        .languages-section h3,
+        .interests-section h3 {
+          color: var(--color-primary);
+          font-size: 1.5rem;
+          margin-bottom: var(--space-lg);
+          text-align: center;
+        }
+
+        .languages-grid {
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-lg);
+        }
+
+        .language-card {
+          background: linear-gradient(145deg, rgba(15, 15, 15, 0.8) 0%, rgba(25, 25, 25, 0.6) 100%);
+          padding: var(--space-lg);
+          border-radius: var(--radius-lg);
+          border: 1px solid rgba(255, 215, 0, 0.2);
+          backdrop-filter: blur(10px);
+          transition: var(--transition-normal);
+        }
+
+        .language-card:hover {
+          border-color: var(--color-primary);
+          box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .language-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: var(--space-sm);
+        }
+
+        .language-header h4 {
+          color: var(--color-text-primary);
+          font-size: 1.3rem;
+        }
+
+        .proficiency-badge {
+          background: var(--gradient-gold);
+          color: var(--color-background);
+          padding: var(--space-xs) var(--space-sm);
+          border-radius: var(--radius-sm);
+          font-size: 0.8rem;
+          font-weight: 600;
+          text-transform: uppercase;
+        }
+
+        .language-description {
+          color: var(--color-text-secondary);
+          margin-bottom: var(--space-md);
+        }
+
+        .proficiency-bar {
+          height: 8px;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 4px;
+          overflow: hidden;
+        }
+
+        .proficiency-fill {
+          height: 100%;
+          background: var(--gradient-gold);
+          border-radius: 4px;
+          transition: width 1s ease-out;
+        }
+
+        .interests-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: var(--space-lg);
+        }
+
+        .interest-card {
+          background: linear-gradient(145deg, rgba(10, 10, 10, 0.8) 0%, rgba(20, 20, 20, 0.6) 100%);
+          padding: var(--space-lg);
+          border-radius: var(--radius-lg);
+          border: 1px solid rgba(255, 215, 0, 0.15);
+          backdrop-filter: blur(10px);
+          text-align: center;
+          transition: var(--transition-normal);
+        }
+
+        .interest-card:hover {
+          border-color: var(--color-primary);
+          box-shadow: 0 15px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .interest-icon {
+          font-size: 2.5rem;
+          margin-bottom: var(--space-md);
+        }
+
+        .interest-card h4 {
+          color: var(--color-text-primary);
+          font-size: 1.2rem;
+          margin-bottom: var(--space-md);
+        }
+
+        .interest-items {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--space-xs);
+          justify-content: center;
+        }
+
+        .interest-item {
+          background: rgba(255, 215, 0, 0.1);
+          color: var(--color-text-secondary);
+          padding: var(--space-xs) var(--space-sm);
+          border-radius: var(--radius-sm);
+          font-size: 0.85rem;
+          border: 1px solid rgba(255, 215, 0, 0.2);
+          transition: var(--transition-fast);
+        }
+
+        .interest-item:hover {
+          background: rgba(255, 215, 0, 0.2);
+          color: var(--color-primary);
+          border-color: var(--color-primary);
+        }
+
+        @media (max-width: 968px) {
+          .content-grid {
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+          }
+        }
+
+        @media (max-width: 768px) {
+          .interests-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .language-card,
+          .interest-card {
+            padding: var(--space-md);
+          }
+        }
+      `}</style>
+    </section>
+  );
+};
+
+export default LanguagesAndInterests;

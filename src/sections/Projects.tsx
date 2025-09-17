@@ -13,13 +13,25 @@ const Project3D = () => (
   </Box>
 );
 
-const ProjectCard = ({ project, index }: { project: any; index: number }) => (
+interface Project {
+  title: string;
+  status: string;
+  description: string;
+  technologies: string[];
+  features: string[];
+  links?: {
+    demo?: string;
+    github?: string;
+  };
+}
+
+const ProjectCard = ({ project, index }: { project: Project; index: number }) => (
   <motion.div
     className="project-card card"
     initial={{ opacity: 0, y: 100 }}
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ delay: index * 0.2, duration: 0.8 }}
-    whileHover={{ y: -10, scale: 1.02 }}
+    whileHover={{ y: -10 }}
     viewport={{ once: true }}
   >
     <div className="project-3d">
@@ -76,7 +88,7 @@ const Projects = () => {
 
   const projects = [
     {
-      title: "TradeBridge",
+      title: "SplitRust ",
       status: "MVP Ready",
       description: "Advanced fintech platform featuring automated trading systems with sophisticated profit-loss logic and investor-ready dashboard design.",
       technologies: ["React", "Node.js", "MongoDB", "Trading APIs", "Chart.js"],
@@ -88,8 +100,8 @@ const Projects = () => {
         "Portfolio optimization"
       ],
       links: {
-        demo: "#",
-        github: "#"
+        demo: "https://splitrust.netlify.app/",
+        github: "https://github.com/yasa606/splitrust-demo"
       }
     },
     {
@@ -105,7 +117,7 @@ const Projects = () => {
         "Cross-platform compatibility"
       ],
       links: {
-        github: "#"
+        github: "https://github.com/yasa606"
       }
     },
     {
@@ -157,7 +169,7 @@ const Projects = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .projects-section {
           background: linear-gradient(180deg, rgba(0, 0, 0, 0.98) 0%, rgba(15, 15, 15, 0.95) 100%);
           position: relative;

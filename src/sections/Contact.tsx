@@ -4,6 +4,9 @@ import { Box, Sphere } from '@react-three/drei';
 import { motion } from 'framer-motion';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import emailjs from '@emailjs/browser';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const FloatingElements = () => {
   const groupRef = useRef<THREE.Group>(null);
@@ -48,10 +51,20 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission - for now just log
-    console.log('Form submitted:', formData);
-    alert('Message sent! I\'ll get back to you soon.');
-    setFormData({ name: '', email: '', message: '' });
+
+    // Send message to site owner
+    emailjs.send(
+      'service_dfyj4h8', // your EmailJS service ID
+      'template_e4uwcec', // your EmailJS template ID for owner notification
+      formData,
+      'MiMNMbyvKXTKLL_JM' // your EmailJS user ID
+    ).then(() => {
+      toast.success('Thank you for reaching out! I will get back to you soon.');
+      setFormData({ name: '', email: '', message: '' });
+    }).catch((error) => {
+      toast.error('Failed to send message. Please try again later.');
+      console.error('Failed to send message to site owner:', error);
+    });
   };
 
   const contactMethods = [
@@ -171,7 +184,7 @@ const Contact = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                Send Message 🚀
+                Send Message 
               </motion.button>
             </motion.form>
           </motion.div>
@@ -223,7 +236,7 @@ const Contact = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .contact-section {
           background: linear-gradient(180deg, rgba(0, 0, 0, 0.98) 0%, rgba(10, 10, 10, 0.95) 100%);
           position: relative;
@@ -282,7 +295,7 @@ const Contact = () => {
         }
 
         .contact-form {
-          background: linear-gradient(145deg, rgba(10, 10, 10, 0.9) 0%, rgba(25, 25, 25, 0.8) 100%);
+          background: rgba(0, 0, 0, 0.8);
           padding: var(--space-xl);
           border-radius: var(--radius-lg);
           border: 2px solid rgba(255, 215, 0, 0.2);
