@@ -176,6 +176,42 @@ a:hover {
   width: 100%;
 }
 
+.hamburger {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-normal);
+}
+
+.hamburger:hover {
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.hamburger-line {
+  width: 20px;
+  height: 2px;
+  background: var(--color-primary);
+  margin: 2px 0;
+  transition: var(--transition-normal);
+  border-radius: 1px;
+}
+
+.hamburger.open .hamburger-line:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open .hamburger-line:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
 /* Main content */
 .main-content {
   padding-top: 80px; /* Account for fixed nav */
